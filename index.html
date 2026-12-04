@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#0d1b2a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gearbox" />
+  <meta name="description" content="Build gear trains with your thumb. Watch speed and torque ripple through every mesh." />
+  <title>Gearbox · a pocket gear-train sandbox</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="stage" aria-label="Gear train canvas"></canvas>
+
+  <header class="top">
+    <div class="brand"><img src="icon.svg" alt="" width="24" height="24" /><span>Gearbox</span></div>
+    <nav class="actions">
+      <button id="btn-play" class="chip" aria-label="Pause">Pause</button>
+      <button id="btn-fit" class="chip" aria-label="Fit to screen">Fit</button>
+      <button id="btn-puzzles" class="chip accent">Puzzles</button>
+      <button id="btn-share" class="chip" aria-label="Share this machine">Share</button>
+    </nav>
+  </header>
+
+  <div id="goal" class="goal" hidden></div>
+
+  <section id="sheet" class="sheet" aria-live="polite"></section>
+
+  <dialog id="puzzles" class="puzzles">
+    <form method="dialog">
+      <h2>Puzzles</h2>
+      <p class="muted">Hit the target speed and direction. The motor speed is locked; everything else is up to you.</p>
+      <ol id="puzzle-list"></ol>
+      <div class="row end">
+        <button value="sandbox" class="btn ghost" id="btn-sandbox">Back to sandbox</button>
+        <button value="close" class="btn">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
